@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сопровождение юрлиц · Солобанк</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" role="img" aria-label="Солобанк">
+        <span class="brand-symbol"><img src="/solobank-mark.png" alt="" width="62" height="62"></span>
+        <span class="wordmark"><b>Соло</b><span>банк</span></span>
+      </div>
+      <h1 class="department-title">Сопровождение юрлиц</h1>
+      <div class="account">
+        <span class="avatar" aria-hidden="true">АР</span>
+        <span><strong>Анна Романова</strong><small>Руководитель отдела</small></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <section class="panel profile-section" aria-labelledby="profile-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="profile-title">Профили обслуживания</h2>
+          <p class="section-intro">Выберите профиль, чтобы открыть список его менеджеров.</p>
+        </div>
+        <button id="profiles-button" class="button secondary small" type="button" disabled><span data-icon="plus" aria-hidden="true"></span> Добавить профиль</button>
+      </div>
+      <div id="profile-list" class="profile-picker" role="group" aria-labelledby="profile-title"></div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel manager-panel" aria-labelledby="manager-title">
+        <div class="manager-heading">
+          <div class="manager-caption">
+            <h2 id="manager-title">Менеджеры</h2>
+            <p id="manager-count" class="manager-count" aria-live="polite"></p>
+          </div>
+          <div class="manager-header-actions">
+            <button id="new-manager" class="button manager-add" type="button" aria-label="Добавить менеджера" title="Добавить менеджера" disabled><span data-icon="plus" aria-hidden="true"></span></button>
+            <button id="all-managers" class="text-control" type="button" aria-pressed="false" disabled>Показать всех</button>
+          </div>
+        </div>
+        <div class="manager-filters">
+          <p id="manager-scope" class="manager-scope" aria-live="polite"></p>
+          <label class="field manager-search-label">Поиск по ФИО
+            <span class="search-control">
+              <span data-icon="search" data-tone="muted" aria-hidden="true"></span>
+              <input id="manager-search" type="search" placeholder="Например, Анна" autocomplete="off" disabled>
+            </span>
+          </label>
+        </div>
+        <div id="manager-list" class="manager-list"></div>
+      </section>
+
+      <section class="panel detail-panel" aria-label="Менеджер и его клиенты">
+        <div id="detail"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-heading">
+      <h2 id="editor-title"></h2>
+      <button id="close-editor" type="button" class="icon-button" aria-label="Закрыть">×</button>
+    </div>
+    <form id="editor-form">
+      <div id="editor-fields"></div>
+      <p id="editor-error" class="notice error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-editor" type="button" class="button secondary">Отмена</button>
+        <button id="submit-editor" class="button primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
